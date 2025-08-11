@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>For RESTI - My Love Letter</title>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <style>
+    body {
+      background: #0a0a1a url('https://images.unsplash.com/photo-1536882463622-6752e6cb8938?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') fixed;
+      background-size: cover;
+      color: #ff00ff;
+      font-family: 'Share Tech Mono', monospace;
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      position: relative;
+    }
+    body::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(10, 10, 30, 0.9);
+      z-index: -1;
+    }
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 80px 20px;
+      text-align: center;
+    }
+    .glow {
+      color: #ff00ff;
+      text-shadow: 0 0 10px #ff00ff;
+      font-size: 2.5rem;
+      margin-bottom: 40px;
+    }
+    .letter {
+      background: rgba(30, 0, 30, 0.5);
+      border: 1px solid #ff00ff;
+      border-radius: 10px;
+      padding: 30px;
+      color: #ccc;
+      line-height: 1.8;
+      text-align: left;
+      white-space: pre-line;
+      font-size: 1.2rem;
+    }
+    .btn {
+      display: block;
+      width: 80%;
+      margin: 60px auto 0;
+      text-align: center;
+      padding: 18px;
+      background: transparent;
+      color: #ff0088;
+      border: 2px solid #ff0088;
+      font-family: 'Orbitron', monospace;
+      cursor: pointer;
+    }
+    .btn:hover {
+      background: #ff0088;
+      color: white;
+      transform: scale(1.05);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1 class="glow">Untuk RESTI</h1>
+    <div class="letter" id="letter"></div>
+    <a href="game.html" class="btn">→ Game Gabut </a>
+  </div>
+
+  <script>
+    const text = `Terimakasih sayang
+udah mau bertahan sampe skrng,
+udah mau sabar sama akuuu,
+pokoknya mah...
+POREPER TUGEDER
+LOPE LOPE JANG SI RESTI 💖
+
+aku janji, 
+aku bakalan terus jadi tempat kamu pulang,
+meski sering udat adat, 
+dan sering ngambek te puguh.
+
+Happy Birthday, sayang.
+Semoga web ini bikin kamu senyum.
+Karena kamu, 
+aku jadi tau cara mencitai seseorang`;
+
+    const letter = document.getElementById('letter');
+    let i = 0;
+    function type() {
+      if (i < text.length) {
+        letter.innerHTML = text.slice(0, i+1).replace(/\n/g, '<br>');
+        i++;
+        setTimeout(type, 50);
+      }
+    }
+    setTimeout(type, 1000);
+  </script>
+</body>
+</html>

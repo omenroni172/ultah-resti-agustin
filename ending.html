@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>Memory Flow - RESTI</title>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background: #000;
+      color: #ff00ff;
+      font-family: 'Share Tech Mono', monospace;
+      min-height: 100vh;
+      overflow: hidden;
+      position: relative;
+      touch-action: none;
+    }
+
+    /* === BACKGROUND CYBERPUNK === */
+    body::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: radial-gradient(circle at 50% 50%, #1a001a, #000);
+      z-index: -2;
+    }
+    .grid-bg {
+      position: absolute;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: 
+        linear-gradient(rgba(255, 0, 255, 0.1) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 0, 255, 0.1) 1px, transparent 1px);
+      background-size: 50px 50px;
+      z-index: -1;
+    }
+    .glitch-bg {
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: url('https://media.tenor.com/6_5WbN3WZuMAAAAM/glitch-effect.gif');
+      opacity: 0.05;
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    /* === FOTO YANG BERGERAK === */
+    .photo {
+      position: absolute;
+      width: 100px;
+      height: 100px;
+      object-fit: cover;
+      border: 2px solid #ff00ff;
+      border-radius: 8px;
+      box-shadow: 0 0 15px rgba(255, 0, 255, 0.6);
+      opacity: 0.95;
+      transition: transform 0.1s ease-out;
+    }
+
+    /* === TEKS DI TENGAH === */
+    .message-container {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 10;
+      background: rgba(20, 0, 30, 0.8);
+      padding: 30px;
+      border: 1px solid #ff00ff;
+      border-radius: 15px;
+      max-width: 80%;
+      color: #ff00ff;
+      text-shadow: 0 0 10px #ff00ff;
+      font-size: 1.3rem;
+      line-height: 1.7;
+      opacity: 0;
+      animation: fadeIn 1.5s forwards;
+      animation-delay: 2s;
+      pointer-events: none;
+    }
+
+    @keyframes fadeIn {
+      to { opacity: 1; }
+    }
+
+    .btn-music {
+      position: absolute;
+      bottom: 80px;
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 14px 28px;
+      background: transparent;
+      color: #00ffff;
+      border: 2px solid #00ffff;
+      font-family: 'Orbitron', monospace;
+      font-size: 1.2rem;
+      cursor: pointer;
+      transition: 0.4s;
+      z-index: 10;
+      opacity: 0;
+      animation: fadeIn 1s forwards;
+      animation-delay: 3.5s;
+    }
+
+    .btn-music:hover {
+      background: rgba(0, 255, 255, 0.1);
+      box-shadow: 0 0 20px #00ffff;
+      transform: scale(1.05);
+    }
+
+    /* === SECRET FOTO === */
+    .secret {
+      display: none;
+      position: absolute;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 10;
+      text-align: center;
+    }
+    .secret.show {
+      display: block;
+      animation: fadeIn 1s;
+    }
+    .secret img {
+      max-width: 250px;
+      border: 4px solid #ff00ff;
+      border-radius: 50%;
+      box-shadow: 0 0 30px #ff00ff;
+    }
+    .secret p {
+      color: #ff00ff;
+      font-size: 1.3rem;
+      margin-top: 10px;
+      text-shadow: 0 0 10px #ff00ff;
+    }
+
+    /* RESPONSIF HP */
+    @media (max-width: 600px) {
+      .photo { width: 70px; height: 70px; }
+      .message-container { font-size: 1.1rem; max-width: 90%; }
+      .btn-music { font-size: 1rem; padding: 12px 20px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Background -->
+  <div class="grid-bg"></div>
+  <div class="glitch-bg"></div>
+
+  <!-- Teks Utama -->
+  <div class="message-container" id="message">
+    Di setiap aliran memori ini,<br>
+    ada satu wajah yang selalu muncul:<br>
+    <strong>KAMU</strong>.<br><br>
+
+    Terimakasih karena udah sabar.<br>
+    Udah mau bertahan.<br>
+    Udah jadi cahaya di hidup aku.<br><br>
+
+    aku janji,<br>
+    akan terus jadi yang terbaik buat kamu hhee.<br><br>
+
+    <strong>POREPER TUGEDER<br>LOPE LOPE JANG SI RESTI 💖</strong>
+  </div>
+
+  <button class="btn-music" id="playMusic">🔊 Play "Die With A Smile"</button>
+
+  <div class="secret" id="secret">
+    <img src="img/final.jpg" alt="I Love You">
+    <p>I love you, RESTI AGUSTIN.<br>Now, always, forever.</p>
+  </div>
+
+  <iframe id="music" src="" allow="autoplay" style="display:none"></iframe>
+
+  <script>
+    // === ARRAY 40 FOTO ===
+    const totalPhotos = 50;
+    const photos = [];
+    for (let i = 1; i <= totalPhotos; i++) {
+      photos.push(`img/${i}.jpg`);
+    }
+
+    // === BUAT FOTO & ACAK POSISI ===
+    const container = document.body;
+    const photoElements = [];
+
+    photos.forEach(src => {
+      const img = document.createElement('img');
+      img.src = src;
+      img.classList.add('photo');
+
+      // Acak posisi
+      const x = Math.random() * window.innerWidth;
+      const y = Math.random() * window.innerHeight;
+      img.style.left = x + 'px';
+      img.style.top = y + 'px';
+
+      // Acak ukuran (70-120px)
+      const size = 70 + Math.random() * 50;
+      img.style.width = size + 'px';
+      img.style.height = size + 'px';
+
+      container.appendChild(img);
+      photoElements.push({
+        el: img,
+        x, y,
+        speedX: (Math.random() - 0.5) * 2,
+        speedY: (Math.random() - 0.5) * 2
+      });
+    });
+
+    // === POSISI TARGET (MOUSE ATAU TOUCH) ===
+    let targetX = window.innerWidth / 2;
+    let targetY = window.innerHeight / 2;
+
+    // 🖱️ MOUSE (PC)
+    document.addEventListener('mousemove', (e) => {
+      targetX = e.clientX;
+      targetY = e.clientY;
+    });
+
+    // ✋ TOUCH (HP)
+    document.addEventListener('touchstart', e => {
+      e.preventDefault();
+      targetX = e.touches[0].clientX;
+      targetY = e.touches[0].clientY;
+    }, { passive: false });
+
+    document.addEventListener('touchmove', e => {
+      e.preventDefault();
+      targetX = e.touches[0].clientX;
+      targetY = e.touches[0].clientY;
+    }, { passive: false });
+
+    // 📱 GYROSCOPE (HP - miringkan)
+    let tiltX = 0, tiltY = 0;
+    if (window.DeviceOrientationEvent) {
+      window.addEventListener('deviceorientation', (e) => {
+        tiltX = e.gamma * 0.5; // kiri-kanan
+        tiltY = e.beta * 0.5;  // depan-belakang
+      });
+    }
+
+    // === ANIMASI UTAMA ===
+    function animate() {
+      photoElements.forEach(item => {
+        let forceX = 0, forceY = 0;
+
+        // 1. Tarik ke posisi (mouse atau touch)
+        const dx = targetX - item.x;
+        const dy = targetY - item.y;
+        const dist = Math.sqrt(dx * dx + dy * dy);
+        if (dist < 300) {
+          forceX += (dx / dist) * (1 - dist / 300) * 8;
+          forceY += (dy / dist) * (1 - dist / 300) * 8;
+        }
+
+        // 2. Gerak karena kemiringan HP
+        forceX += tiltX * 0.5;
+        forceY += tiltY * 0.5;
+
+        // Update kecepatan
+        item.speedX += forceX * 0.02;
+        item.speedY += forceY * 0.02;
+        item.speedX *= 0.95; // friction
+        item.speedY *= 0.95;
+
+        // Update posisi
+        item.x += item.speedX;
+        item.y += item.speedY;
+
+        // Batas layar
+        if (item.x < 0) item.x = 0;
+        if (item.x > window.innerWidth) item.x = window.innerWidth;
+        if (item.y < 0) item.y = 0;
+        if (item.y > window.innerHeight) item.y = window.innerHeight;
+
+        // Update DOM
+        item.el.style.left = item.x + 'px';
+        item.el.style.top = item.y + 'px';
+      });
+
+      requestAnimationFrame(animate);
+    }
+    animate();
+
+    // === MUSIK ===
+    document.getElementById('playMusic').addEventListener('click', function() {
+      this.textContent = "🎵 Musik On";
+      this.disabled = true;
+      document.getElementById('music').src = 'https://www.youtube.com/embed/8ElQATaDBLQ?autoplay=1&loop=1&playlist=8ElQATaDBLQ';
+    });
+
+    // === SECRET: KLIK 5X → FOTO TERAKHIR ===
+    let clicks = 0;
+    document.body.addEventListener('click', () => {
+      clicks++;
+      if (clicks >= 5) {
+        document.getElementById('secret').classList.add('show');
+        clicks = 0;
+      }
+    });
+  </script>
+</body>
+</html>

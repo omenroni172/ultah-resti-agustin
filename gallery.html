@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Photo Gallery - RESTI</title>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <style>
+    body {
+      background: #0a0a1a url('https://images.unsplash.com/photo-1536882463622-6752e6cb8938?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') fixed;
+      background-size: cover;
+      color: #ff00ff;
+      font-family: 'Share Tech Mono', monospace;
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      position: relative;
+    }
+    body::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(10, 10, 30, 0.9);
+      z-index: -1;
+    }
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 50px 20px;
+    }
+    .glow {
+      color: #ff00ff;
+      text-shadow: 0 0 10px #ff00ff;
+      text-align: center;
+      font-size: 2.5rem;
+      margin-bottom: 40px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 15px;
+      margin-bottom: 60px;
+    }
+    .photo {
+      height: 200px;
+      background: #330033;
+      border: 2px solid #ff00ff;
+      border-radius: 8px;
+      background-size: cover;
+      background-position: center;
+      box-shadow: 0 0 10px rgba(255, 0, 255, 0.3);
+      transition: 0.3s;
+      cursor: pointer;
+    }
+    .photo:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 20px #ff00ff;
+    }
+    .btn {
+      display: block;
+      width: 80%;
+      margin: 60px auto;
+      text-align: center;
+      padding: 18px;
+      background: transparent;
+      color: #ff0088;
+      border: 2px solid #ff0088;
+      font-family: 'Orbitron', monospace;
+      cursor: pointer;
+      transition: 0.4s;
+    }
+    .btn:hover {
+      background: #ff0088;
+      color: white;
+      box-shadow: 0 0 20px #ff0088;
+      transform: scale(1.05);
+    }
+    /* Glitch Background Effect */
+    .glitch-bg {
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: url('https://media.tenor.com/6_5WbN3WZuMAAAAM/glitch-effect.gif');
+      opacity: 0.05;
+      z-index: -1;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="glitch-bg"></div>
+  <div class="container">
+    <h1 class="glow">FOTO FOTO KITA SAYANG</h1>
+    <div class="grid">
+      <div class="photo" style="background-image: url('img/28.jpg')"></div>
+      <div class="photo" style="background-image: url('img/2.jpg')"></div>
+      <div class="photo" style="background-image: url('img/27.jpg')"></div>
+      <div class="photo" style="background-image: url('img/14.jpg')"></div>
+      <div class="photo" style="background-image: url('img/5.jpg')"></div>
+      <div class="photo" style="background-image: url('img/13.jpg')"></div>
+      <div class="photo" style="background-image: url('img/7.jpg')"></div>
+      <div class="photo" style="background-image: url('img/41.jpg')"></div>
+      <div class="photo" style="background-image: url('img/9.jpg')"></div>
+      <div class="photo" style="background-image: url('img/10.jpg')"></div>
+      <div class="photo" style="background-image: url('img/11.jpg')"></div>
+      <div class="photo" style="background-image: url('img/12.jpg')"></div>
+      <div class="photo" style="background-image: url('img/40.jpg')"></div>
+      <div class="photo" style="background-image: url('img/42.jpg')"></div>
+      <div class="photo" style="background-image: url('img/43.jpg')"></div>
+      <div class="photo" style="background-image: url('img/1.jpg')"></div>
+      <div class="photo" style="background-image: url('img/3.jpg')"></div>
+      <div class="photo" style="background-image: url('img/8.jpg')"></div>
+      <div class="photo" style="background-image: url('img/4.jpg')"></div>
+      <div class="photo" style="background-image: url('img/6.jpg')"></div>
+      <div class="photo" style="background-image: url('img/15.jpg')"></div>
+      <div class="photo" style="background-image: url('img/16.jpg')"></div>
+      <div class="photo" style="background-image: url('img/17.jpg')"></div>
+      <div class="photo" style="background-image: url('img/18.jpg')"></div>
+      <div class="photo" style="background-image: url('img/19.jpg')"></div>
+      <div class="photo" style="background-image: url('img/20.jpg')"></div>
+      <div class="photo" style="background-image: url('img/21.jpg')"></div>
+      <div class="photo" style="background-image: url('img/22.jpg')"></div>
+      <div class="photo" style="background-image: url('img/23.jpg')"></div>
+      <div class="photo" style="background-image: url('img/24.jpg')"></div>
+      <div class="photo" style="background-image: url('img/25.jpg')"></div>
+      <div class="photo" style="background-image: url('img/26.jpg')"></div>
+      <div class="photo" style="background-image: url('img/29.jpg')"></div>
+      <div class="photo" style="background-image: url('img/30.jpg')"></div>
+      <div class="photo" style="background-image: url('img/31.jpg')"></div>
+      <div class="photo" style="background-image: url('img/32.jpg')"></div>
+      <div class="photo" style="background-image: url('img/33.jpg')"></div>
+      <div class="photo" style="background-image: url('img/34.jpg')"></div>
+      <div class="photo" style="background-image: url('img/35.jpg')"></div>
+      <div class="photo" style="background-image: url('img/36.jpg')"></div>
+    </div>
+    <a href="messages.html" class="btn">→ SURAT CINTA SENAH</a>
+  </div>
+
+  <script>
+    // Klik foto → muncul alert (nanti ganti dengan lightbox keren)
+    document.querySelectorAll('.photo').forEach(photo => {
+      photo.addEventListener('click', () => {
+        alert('Klik foto ini di versi final nanti buat lihat besar! 🖼️');
+      });
+    });
+  </script>
+</body>
+</html>

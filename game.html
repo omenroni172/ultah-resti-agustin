@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>Catch the Hearts - For RESTI</title>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <style>
+    * { touch-action: manipulation; }
+    body {
+      background: #0a0a1a url('https://images.unsplash.com/photo-1536882463622-6752e6cb8938?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') fixed;
+      background-size: cover;
+      color: #ff00ff;
+      font-family: 'Orbitron', monospace;
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+    }
+    body::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(10, 10, 30, 0.8);
+      z-index: -1;
+    }
+    .game-title {
+      color: #ff00ff;
+      text-shadow: 0 0 10px #ff00ff;
+      font-size: 2rem;
+      margin-bottom: 10px;
+      text-align: center;
+    }
+    .score {
+      font-size: 1.8rem;
+      margin: 10px 0 20px;
+      color: #00ffff;
+      text-shadow: 0 0 10px #00ffff;
+    }
+    .game-area {
+      width: 90vw;
+      height: 60vh;
+      max-width: 500px;
+      max-height: 600px;
+      border: 3px solid #ff00ff;
+      position: relative;
+      background: rgba(20, 0, 20, 0.5);
+      overflow: hidden;
+      border-radius: 10px;
+      box-shadow: 0 0 20px #ff00ff;
+    }
+    #player {
+      width: 60px;
+      height: 60px;
+      background: url('https://img.icons8.com/emoji/48/red-heart.png') center/contain no-repeat;
+      position: absolute;
+      bottom: 10px;
+      left: 180px;
+      z-index: 2;
+    }
+    .heart {
+      width: 40px;
+      height: 40px;
+      background: url('https://img.icons8.com/emoji/48/red-heart.png') center/contain no-repeat;
+      position: absolute;
+      z-index: 1;
+      animation: fall linear;
+    }
+    @keyframes fall {
+      to { top: 100%; }
+    }
+    .controls {
+      display: flex;
+      justify-content: center;
+      gap: 40px;
+      margin: 20px 0;
+      width: 90vw;
+      max-width: 500px;
+    }
+    .btn-control {
+      width: 80px;
+      height: 80px;
+      background: rgba(255, 0, 136, 0.3);
+      border: 2px solid #ff0088;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      color: #ff0088;
+      box-shadow: 0 0 15px #ff0088;
+      user-select: none;
+    }
+    .btn-control:active {
+      background: #ff0088;
+      color: white;
+      transform: scale(0.95);
+    }
+    .btn-back {
+      padding: 12px 24px;
+      background: transparent;
+      color: #ff0088;
+      border: 2px solid #ff0088;
+      font-family: 'Orbitron', monospace;
+      font-size: 1rem;
+      margin-top: 10px;
+      cursor: pointer;
+    }
+    .btn-back:hover {
+      background: #ff0088;
+      color: white;
+    }
+    /* Glitch effect background */
+    .rain-small {
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      pointer-events: none;
+      z-index: -1;
+    }
+    .drop-small {
+      position: absolute;
+      background: linear-gradient(transparent, #ff00ff44);
+      width: 1px;
+      height: 10px;
+      opacity: 0.3;
+      animation: rain linear infinite;
+    }
+    @keyframes rain {
+      0% { transform: translateY(-100vh); opacity: 0; }
+      10% { opacity: 1; }
+      90% { opacity: 1; }
+      100% { transform: translateY(100vh); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+  <h1 class="game-title">mun hasilna kurang dari 20 <br>
+fiks udah ga cinta ke aku</h1>
+  <div class="score">Skor: <span id="score">0</span></div>
+
+  <div class="game-area" id="gameArea">
+    <div id="player"></div>
+  </div>
+
+  <div class="controls">
+    <div class="btn-control" id="leftBtn">←</div>
+    <div class="btn-control" id="rightBtn">→</div>
+  </div>
+
+  <button onclick="location.href='ending.html'" class="btn-back">→ Akhiri Cerita Ini</button>
+  <!-- Hujan digital halus -->
+  <div class="rain-small" id="rain"></div>
+
+  <script>
+    // === HUJAN DI BACKGROUND ===
+    const rain = document.getElementById('rain');
+    for (let i = 0; i < 20; i++) {
+      const drop = document.createElement('div');
+      drop.classList.add('drop-small');
+      drop.style.left = Math.random() * 100 + 'vw';
+      drop.style.animationDuration = (Math.random() * 2 + 1.5) + 's';
+      drop.style.animationDelay = (Math.random() * 3) + 's';
+      rain.appendChild(drop);
+    }
+
+    // === GAME SETUP ===
+    const player = document.getElementById('player');
+    const gameArea = document.getElementById('gameArea');
+    const scoreEl = document.getElementById('score');
+    let score = 0;
+    let playerPos = (gameArea.offsetWidth - 60) / 2; // center
+    player.style.left = playerPos + 'px';
+
+    // Update posisi player
+    function updatePlayer() {
+      player.style.left = playerPos + 'px';
+    }
+
+    // Kontrol: Kiri
+    document.getElementById('leftBtn').addEventListener('touchstart', (e) => {
+      e.preventDefault();
+      if (playerPos > 0) playerPos -= 20;
+      updatePlayer();
+    });
+    document.getElementById('leftBtn').addEventListener('mousedown', () => {
+      if (playerPos > 0) playerPos -= 20;
+      updatePlayer();
+    });
+
+    // Kontrol: Kanan
+    document.getElementById('rightBtn').addEventListener('touchstart', (e) => {
+      e.preventDefault();
+      if (playerPos < gameArea.offsetWidth - 60) playerPos += 20;
+      updatePlayer();
+    });
+    document.getElementById('rightBtn').addEventListener('mousedown', () => {
+      if (playerPos < gameArea.offsetWidth - 60) playerPos += 20;
+      updatePlayer();
+    });
+
+    // Swipe untuk kontrol (opsional)
+    let touchStartX = 0;
+    gameArea.addEventListener('touchstart', (e) => {
+      touchStartX = e.touches[0].clientX;
+    }, { passive: false });
+
+    gameArea.addEventListener('touchmove', (e) => {
+      e.preventDefault();
+      const touchX = e.touches[0].clientX;
+      const diff = touchX - touchStartX;
+
+      if (Math.abs(diff) > 5) {
+        if (diff > 0 && playerPos < gameArea.offsetWidth - 60) playerPos += 15;
+        if (diff < 0 && playerPos > 0) playerPos -= 15;
+        updatePlayer();
+        touchStartX = touchX;
+      }
+    }, { passive: false });
+
+    // Spawn hati
+    setInterval(() => {
+      const heart = document.createElement('div');
+      heart.classList.add('heart');
+      heart.style.left = Math.random() * (gameArea.offsetWidth - 40) + 'px';
+      heart.style.top = '0';
+      heart.style.animationDuration = '3s';
+      gameArea.appendChild(heart);
+
+      let pos = 0;
+      const fall = setInterval(() => {
+        pos += 5;
+        heart.style.top = pos + 'px';
+
+        const heartRect = heart.getBoundingClientRect();
+        const playerRect = player.getBoundingClientRect();
+
+        // Cek tabrakan
+        if (
+          heartRect.bottom > playerRect.top &&
+          heartRect.right > playerRect.left &&
+          heartRect.left < playerRect.right &&
+          pos >= gameArea.offsetHeight - 70
+        ) {
+          heart.remove();
+          clearInterval(fall);
+          score++;
+          scoreEl.textContent = score;
+          playSound(); // efek suara (opsional)
+        }
+
+        if (pos > gameArea.offsetHeight) {
+          heart.remove();
+          clearInterval(fall);
+        }
+      }, 50);
+    }, 1500);
+
+    // Efek suara kecil (opsional)
+    function playSound() {
+      const audio = new Audio("https://assets.mixkit.co/sfx/preview/mixkit-arcade-retro-jump-205.wav");
+      audio.volume = 0.3;
+      audio.play().catch(e => console.log("Suara diblokir"));
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>RESTI AGUSTIN</title>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background: #0a0a1a url('https://images.unsplash.com/photo-1536882463622-6752e6cb8938?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') no-repeat center center fixed;
+      background-size: cover;
+      color: #ff00ff;
+      font-family: 'Share Tech Mono', monospace;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 20px;
+      position: relative;
+      overflow: hidden;
+    }
+    body::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(10, 10, 30, 0.85);
+      z-index: -1;
+    }
+    .glow {
+      color: #ff00ff;
+      text-shadow: 0 0 10px #ff00ff, 0 0 20px #ff00ff, 0 0 30px #ff00ff;
+      font-size: 2.5rem;
+      margin-bottom: 20px;
+    }
+    .countdown {
+      display: flex;
+      gap: 15px;
+      font-size: 2rem;
+      margin: 20px 0;
+      justify-content: center;
+    }
+    .block {
+      text-align: center;
+      color: #00ffff;
+      text-shadow: 0 0 15px #00ffff;
+    }
+    .block span {
+      font-size: 3rem;
+      font-family: 'Orbitron', monospace;
+    }
+    .block p {
+      margin: 5px 0 0 0;
+      font-size: 1rem;
+      color: #ff00ff;
+    }
+    .form-container {
+      margin-top: 30px;
+      background: rgba(20, 20, 40, 0.5);
+      padding: 30px;
+      border-radius: 10px;
+      border: 1px solid #ff00ff;
+      backdrop-filter: blur(5px);
+    }
+    input {
+      background: rgba(0, 0, 0, 0.3);
+      color: #ff00ff;
+      padding: 10px;
+      margin: 10px;
+      width: 60px;
+      text-align: center;
+      border: 1px solid #ff00ff;
+      font-family: 'Orbitron', monospace;
+      font-size: 1.2rem;
+    }
+    button {
+      background: transparent;
+      color: #ff0088;
+      border: 2px solid #ff0088;
+      padding: 10px 20px;
+      margin-top: 20px;
+      font-family: 'Orbitron', monospace;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+    button:hover {
+      background: #ff0088;
+      color: white;
+      box-shadow: 0 0 15px #ff0088;
+    }
+    .error {
+      color: #ff0000;
+      margin-top: 10px;
+      text-shadow: 0 0 5px #ff0000;
+      font-weight: bold;
+      display: none;
+    }
+    .rain {
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      pointer-events: none;
+      z-index: -1;
+    }
+    .drop {
+      position: absolute;
+      background: linear-gradient(transparent, #ff00ff88);
+      width: 2px;
+      height: 20px;
+      opacity: 0.5;
+      animation: rain linear infinite;
+    }
+    @keyframes rain {
+      0% { transform: translateY(-100vh); opacity: 0; }
+      10% { opacity: 1; }
+      90% { opacity: 1; }
+      100% { transform: translateY(100vh); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="rain" id="rain"></div>
+  <h1 class="glow">RESTI AGUSTIN <br>
+    MENUNGGU HARI ULTAH KAMU SAYANGKU
+  <div class="countdown" id="countdown">
+    <div class="block"><span id="days">00</span><p>Hari</p></div>
+    <div class="block"><span id="hours">00</span><p>Jam</p></div>
+    <div class="block"><span id="minutes">00</span><p>Menit</p></div>
+    <div class="block"><span id="seconds">00</span><p>Detik</p></div>
+  </div>
+
+  <div class="form-container">
+    <p><strong>Kapan kita jadian?</strong></p>
+    <input type="text" id="day" maxlength="2" placeholder="DD" />
+    <span>/</span>
+    <input type="text" id="month" maxlength="2" placeholder="MM" />
+    <span>/</span>
+    <input type="text" id="year" maxlength="4" placeholder="YYYY" />
+    <br/>
+    <button id="unlockBtn">BUKA KUNCI</button>
+    <p class="error" id="error">TUH DA KAMU MAH POHO TE CINTA KA AKU</p>~</p>
+  </div>
+
+  <script>
+    // === HAPUS localStorage UNTUK TESTING (HAPUS BARIS INI KALO SUDAH PRODUKSI) ===
+    localStorage.removeItem('unlocked');
+
+    // === BUAT HUJAN DIGITAL ===
+    const rain = document.getElementById('rain');
+    for (let i = 0; i < 50; i++) {
+      const drop = document.createElement('div');
+      drop.classList.add('drop');
+      drop.style.left = Math.random() * 100 + 'vw';
+      drop.style.animationDuration = (Math.random() * 3 + 2) + 's';
+      drop.style.animationDelay = (Math.random() * 5) + 's';
+      rain.appendChild(drop);
+    }
+
+    // === COUNTDOWN KE 20 AGUSTUS 2025 ===
+    function startCountdown() {
+      const birthday = new Date("August 20, 2025 00:00:00").getTime();
+
+      const timer = setInterval(() => {
+        const now = new Date().getTime();
+        const gap = birthday - now;
+
+        if (gap <= 0) {
+          clearInterval(timer);
+          document.getElementById("countdown").innerHTML = "<div class='glow'>Happy Birthday, RESTI! 🎉</div>";
+          return;
+        }
+
+        const d = Math.floor(gap / (1000 * 60 * 60 * 24));
+        const h = Math.floor((gap % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const m = Math.floor((gap % (1000 * 60 * 60)) / (1000 * 60));
+        const s = Math.floor((gap % (1000 * 60)) / 1000);
+
+        document.getElementById("days").innerText = d.toString().padStart(2, '0');
+        document.getElementById("hours").innerText = h.toString().padStart(2, '0');
+        document.getElementById("minutes").innerText = m.toString().padStart(2, '0');
+        document.getElementById("seconds").innerText = s.toString().padStart(2, '0');
+      }, 1000);
+    }
+    startCountdown();
+
+    // === TOMBOL UNLOCK ===
+    document.getElementById("unlockBtn").addEventListener("click", function () {
+      const day = document.getElementById("day").value.trim();
+      const month = document.getElementById("month").value.trim();
+      const year = document.getElementById("year").value.trim();
+
+      const error = document.getElementById("error");
+      error.style.display = "none";
+
+      // Validasi input
+      if (!day || !month || !year) {
+        error.style.display = "block";
+        error.innerText = "lupa da kamu mah";
+        return;
+      }
+
+      if (day.length !== 2 || month.length !== 2 || year.length !== 4) {
+        error.style.display = "block";
+        error.innerText = "teuing ah kamu mah";
+        return;
+      }
+
+      // Cek apakah semua angka
+      if (!/^\d+$/.test(day) || !/^\d+$/.test(month) || !/^\d+$/.test(year)) {
+        error.style.display = "block";
+        error.innerText = "sing bener gera ";
+        return;
+      }
+
+      const inputDate = `${day}/${month}/${year}`;
+
+      if (inputDate === "18/03/2025") {
+        localStorage.setItem('unlocked', 'true');
+        window.location.href = 'timeline.html';
+      } else {
+        error.style.display = "block";
+        error.innerText = "emang udah ngga sayang ke aku sih kamu mah";
+      }
+    });
+
+  </script>
+</body>
+</html>
